@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+    function owns(uid) { return signedIn() && request.auth.uid == uid; }
+
+    match /institutions/{institutionId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /programmes/{programmeId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /members/{uid} {
+      // Members can read their own application; the wider directory exposes only approved profiles.
+      allow get: if owns(uid) || (signedIn() && resource.data.status == 'approved');
+      allow list: if signedIn() && resource.data.status == 'approved';
+      // A new application is always pending. Users cannot assign themselves a role or approve themselves.
+      allow create: if owns(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.role == 'member';
+      allow update: if owns(uid)
+        && resource.data.status == 'pending'
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.role == resource.data.role;
+      allow delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
