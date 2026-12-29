@@ -104,3 +104,14 @@ This is a standalone project. It is not connected to the existing EPGP Network o
 
 
 Phase 4 connection request interface and Firestore rules are included in the latest release.
+
+## Phase 10 — member engagement and collaboration
+
+- Added `community.html`, the ABC Community Hub for approved members.
+- Members can propose professional groups; proposals remain pending until an administrator approves them.
+- Administrators publish events; approved members can register interest in published events.
+- Approved members can publish professional discussion posts. Authors can delete their own posts; administrators can moderate all posts.
+- Administrators manage official announcements, which are visible to approved members once published.
+- Firestore rules restrict each collection by approval status and role. No existing member, connection, conversation or opportunity records are migrated or deleted.
+- **Firebase action required:** deploy the latest `firestore.rules` from `main` using Actions → Deploy ABC Firestore rules → Run workflow before using the new hub. The website deployment alone does not publish Firestore rules.
+- Event and announcement creation/moderation UI is intentionally reserved for the next admin enhancement; until then, trusted administrators can manage those records through Firebase Console.
