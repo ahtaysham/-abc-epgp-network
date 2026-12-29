@@ -17,8 +17,8 @@ service cloud.firestore {
 
     match /members/{uid} {
       // Members can read their own application; the wider directory exposes only approved profiles.
-      allow get: if owns(uid) || (signedIn() && resource.data.status == 'approved');
-      allow list: if signedIn() && resource.data.status == 'approved';
+      allow get: if owns(uid) || isAdmin() || (signedIn() && resource.data.status == 'approved');
+      allow list: if isAdmin() || (signedIn() && resource.data.status == 'approved');
       // A new application is always pending. Users cannot assign themselves a role or approve themselves.
       allow create: if owns(uid)
         && request.resource.data.uid == uid
