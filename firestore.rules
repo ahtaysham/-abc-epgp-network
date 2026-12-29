@@ -218,6 +218,39 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    // Member safety: blocks are private to the member who created them.
+    match /memberBlocks/{blockId} {
+      allow get, list: if isAdmin() || (isApprovedMember() && resource.data.blockerUid == request.auth.uid);
+      allow create: if isApprovedMember()
+        && request.resource.data.blockerUid == request.auth.uid
+        && request.resource.data.blockedUid is string
+        && request.resource.data.blockedUid != request.auth.uid
+        && exists(/databases/$(database)/documents/members/$(request.resource.data.blockedUid))
+        && get(/databases/$(database)/documents/members/$(request.resource.data.blockedUid)).data.status == 'approved'
+        && request.resource.data.keys().hasOnly(['blockerUid','blockedUid','blockedName','createdAt']);
+      allow update: if false;
+      allow delete: if isApprovedMember() && resource.data.blockerUid == request.auth.uid;
+    }
+
+    // Reports are private to trusted administrators; reporters can create but cannot inspect or alter them.
+    match /memberReports/{reportId} {
+      allow create: if isApprovedMember()
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.targetUid is string
+        && request.resource.data.targetUid != request.auth.uid
+        && request.resource.data.category in ['Harassment','Spam or solicitation','Impersonation','Inappropriate content','Other']
+        && request.resource.data.details is string
+        && request.resource.data.details.size() >= 10
+        && request.resource.data.details.size() <= 1500
+        && request.resource.data.status == 'open'
+        && request.resource.data.keys().hasOnly(['reporterUid','reporterName','targetUid','targetName','category','details','status','createdAt']);
+      allow get, list: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewNote','reviewedAt','reviewedBy'])
+        && request.resource.data.status in ['reviewed','actioned','dismissed'];
+      allow delete: if false;
+    }
+
     // Immutable administrator audit trail. Only trusted admins can read or append entries.
     match /adminAuditLogs/{logId} {
       allow get, list: if isAdmin();
