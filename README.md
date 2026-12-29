@@ -30,7 +30,7 @@ The public GitHub Pages site includes:
 1. In Firebase Authentication → Sign-in method, enable Email/Password and Google.
 2. In Authentication → Settings → Authorized domains, add `ahtaysham.github.io`.
 3. Create the Cloud Firestore database.
-4. Publish the repository's `firestore.rules` rules in Firebase Console → Firestore Database → Rules. Repeat this step whenever the rules file changes; GitHub Pages does not deploy Firestore rules automatically.
+4. Deploy Firestore rules using the repository workflow `.github/workflows/firebase-rules.yml`. One-time owner setup: create a Firebase service account with permission to deploy Firestore rules, then add its complete JSON key as the GitHub Actions repository secret `FIREBASE_SERVICE_ACCOUNT_ABC_NATIONAL_NETWORK` (Settings → Secrets and variables → Actions). Then run Actions → Deploy ABC Firestore rules → Run workflow. Alternatively, paste `firestore.rules` into Firebase Console → Firestore Database → Rules and publish manually. GitHub Pages does not deploy Firestore rules automatically.
 5. Confirm the Firebase web app configuration in the module script in `index.html` matches the dedicated ABC Firebase project.
 
 The Firebase web configuration in the frontend identifies the project; it is not an admin credential. Never place service-account private keys or Admin SDK credentials in this repository.
