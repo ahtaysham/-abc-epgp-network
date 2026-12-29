@@ -85,13 +85,22 @@ This is a standalone project. It is not connected to the existing EPGP Network o
 - Firestore verifies that the recipient is an existing approved member before accepting a connection request.
 - The directory hides the signed-in member's own profile, shows pending/accepted request states, and checks for existing requests before creating another.
 - **Firebase Console action required:** publish the updated `firestore.rules` from this repository in Firestore → Rules. GitHub Pages deploys the website only; it does not publish Firestore security rules.
-- This milestone does not yet include private chat or push notifications; those require a separate secure messaging design and notification delivery service.
+- Private one-to-one messaging is available only after an accepted connection. Conversation creation and message access are restricted by Firestore rules to the two approved participants.
+- Messages are limited to 2,000 characters; message history is loaded on demand (refresh to see new messages). Push notifications and abuse-reporting/block controls remain future enhancements.
 
-## Next milestones
+## Phase 5 — private messaging
 
-1. Add private messaging between accepted connections, with abuse reporting and blocking.
-2. Add opportunity contact / application workflows without exposing private email addresses.
-3. Add notification preferences, moderation audit history and institution-level verification tools.
+- Members can open a private conversation from an accepted connection.
+- A conversation can be created only when the referenced connection request is accepted and both participants are approved members.
+- Only the two participants can read the conversation and its messages; message creation is restricted to the authenticated sender.
+- Messages are capped at 2,000 characters and cannot be edited or deleted through the client.
+- The current pilot refreshes message history on demand; realtime delivery, push notifications, blocking and abuse reporting are not yet included.
+
+## Remaining production hardening
+
+1. Publish the latest `firestore.rules` in Firebase Console (or configure a trusted Firebase deployment credential for an automated rules workflow).
+2. Test with two separate approved Firebase accounts: send/accept connection, open conversation, exchange messages, and confirm a third account is denied.
+3. Add blocking, reporting, moderation audit history, notification preferences and institution-level verification tools.
 
 
 Phase 4 connection request interface and Firestore rules are included in the latest release.
