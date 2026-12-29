@@ -161,6 +161,63 @@ service cloud.firestore {
       }
     }
 
+    // Phase 10: member-created groups remain pending until an administrator approves them.
+    match /communityGroups/{groupId} {
+      allow get, list: if isAdmin() || (isApprovedMember() && resource.data.status == 'approved');
+      allow create: if isApprovedMember()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.description is string
+        && request.resource.data.description.size() > 0
+        && request.resource.data.description.size() <= 700
+        && request.resource.data.keys().hasOnly(['name','category','institution','description','ownerUid','ownerName','status','createdAt']);
+      allow update, delete: if isAdmin();
+    }
+
+    // Only administrators can publish or manage events.
+    match /communityEvents/{eventId} {
+      allow get, list: if isAdmin() || (isApprovedMember() && resource.data.status == 'published');
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Members can register interest for themselves in published events only.
+    match /eventRegistrations/{registrationId} {
+      allow get, list: if isAdmin() || (isApprovedMember() && resource.data.memberUid == request.auth.uid);
+      allow create: if isApprovedMember()
+        && request.resource.data.memberUid == request.auth.uid
+        && request.resource.data.eventId is string
+        && exists(/databases/$(database)/documents/communityEvents/$(request.resource.data.eventId))
+        && get(/databases/$(database)/documents/communityEvents/$(request.resource.data.eventId)).data.status == 'published'
+        && request.resource.data.keys().hasOnly(['eventId','memberUid','memberName','createdAt']);
+      allow update, delete: if isAdmin();
+    }
+
+    // Approved members can read and publish professional discussions.
+    match /communityPosts/{postId} {
+      allow get, list: if isApprovedMember();
+      allow create: if isApprovedMember()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.status == 'published'
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 1800
+        && request.resource.data.keys().hasOnly(['category','title','body','authorUid','authorName','status','createdAt']);
+      allow update, delete: if isAdmin()
+        || (isApprovedMember() && resource.data.authorUid == request.auth.uid && request.method == 'delete');
+    }
+
+    // Official announcements are administrator-managed and published to approved members.
+    match /communityAnnouncements/{announcementId} {
+      allow get, list: if isAdmin() || (isApprovedMember() && resource.data.status == 'published');
+      allow create, update, delete: if isAdmin();
+    }
+
     // Immutable administrator audit trail. Only trusted admins can read or append entries.
     match /adminAuditLogs/{logId} {
       allow get, list: if isAdmin();
