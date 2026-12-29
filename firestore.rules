@@ -45,10 +45,12 @@ service cloud.firestore {
 
       allow update: if (
           owns(uid)
-          && resource.data.status == 'pending'
+          && resource.data.status in ['pending', 'approved']
           && request.resource.data.uid == resource.data.uid
           && request.resource.data.status == resource.data.status
           && request.resource.data.role == resource.data.role
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['fullName', 'institution', 'programme', 'programmeStatus', 'batch', 'sector', 'city', 'updatedAt'])
         ) || (
           isAdmin()
           && request.resource.data.uid == resource.data.uid
