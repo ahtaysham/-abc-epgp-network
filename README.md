@@ -10,7 +10,8 @@ The public GitHub Pages site includes:
 - Responsive ABC landing page and community purpose
 - Verified member directory connected to approved Firestore profiles (signed-in access only)
 - Live institution and sector filters with privacy-conscious profile display
-- Mentorship, peer learning, jobs and collaboration sections
+- Member opt-in mentorship profiles and mentorship request submission
+- Member-submitted jobs, referrals and collaboration opportunities with administrator moderation
 - Firebase email/password registration and sign-in
 - Firebase Google sign-in
 - Member application form that writes pending applications to Firestore
@@ -67,10 +68,17 @@ https://ahtaysham.github.io/-abc-epgp-network/
 
 This is a standalone project. It is not connected to the existing EPGP Network or EPGP-18 Planner repositories, their Firebase/Supabase projects, authentication, users or production data.
 
+## Phase 3 — mentorship and opportunities
+
+- Approved members can opt in to a mentorship profile and set their areas, introduction and availability.
+- Approved members can request mentorship from active mentor profiles.
+- Approved members can submit jobs, referrals, projects and collaboration opportunities.
+- Opportunity submissions remain private with `pending` status until a trusted administrator publishes them.
+- Administrators can review submissions at `/admin-opportunities.html`; access uses the same Firestore `admins/{uid}` allowlist as member verification.
+- Mentorship requests are visible only to their sender, intended mentor and trusted administrators. The intended mentor can accept or decline using the secured Firestore rules (inbox UI is a subsequent enhancement).
+
 ## Next milestones
 
-1. Complete end-to-end authentication and application testing.
-2. Establish institution/programme verification and trusted admin access.
-3. **Completed in this phase:** connect the directory to approved member records with privacy-conscious search and filters.
-4. Add mentorship requests, jobs/referrals and collaboration opportunities.
-5. Add moderation, reporting, audit logs and admin tools.
+1. Add a member inbox for mentorship requests and connection requests.
+2. Add opportunity contact / application workflows without exposing private email addresses.
+3. Add reporting, moderation audit history and institution-level verification tools.
