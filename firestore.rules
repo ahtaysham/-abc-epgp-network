@@ -56,7 +56,8 @@ service cloud.firestore {
 
     // A member may publish an opt-in mentorship profile under their own UID.
     match /mentorProfiles/{uid} {
-      allow get, list: if isApprovedMember() && resource.data.active == true;
+      allow get: if owns(uid) || isAdmin() || (isApprovedMember() && resource.data.active == true);
+      allow list: if isAdmin() || (isApprovedMember() && resource.data.active == true);
       allow create: if owns(uid) && isApprovedMember()
         && request.resource.data.uid == uid
         && request.resource.data.active is bool
