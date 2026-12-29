@@ -15,7 +15,7 @@ The public GitHub Pages site includes:
 - Firebase Google sign-in
 - Member application form that writes pending applications to Firestore
 
-**Directory access:** The member directory requires sign-in and reads only records whose status is `approved`. It displays professional profile fields only; member email addresses and Firebase account identifiers are not displayed. The directory is not public to signed-out visitors.
+**Directory access:** The member directory requires sign-in **and an approved ABC membership**. It reads only records whose status is `approved`. It displays professional profile fields only; member email addresses and Firebase account identifiers are not displayed. Pending and rejected applicants cannot browse the directory.
 
 ## Technology
 
@@ -29,7 +29,7 @@ The public GitHub Pages site includes:
 1. In Firebase Authentication → Sign-in method, enable Email/Password and Google.
 2. In Authentication → Settings → Authorized domains, add `ahtaysham.github.io`.
 3. Create the Cloud Firestore database.
-4. Publish the repository's `firestore.rules` rules in Firebase Console → Firestore Database → Rules.
+4. Publish the repository's `firestore.rules` rules in Firebase Console → Firestore Database → Rules. Repeat this step whenever the rules file changes; GitHub Pages does not deploy Firestore rules automatically.
 5. Confirm the Firebase web app configuration in the module script in `index.html` matches the dedicated ABC Firebase project.
 
 The Firebase web configuration in the frontend identifies the project; it is not an admin credential. Never place service-account private keys or Admin SDK credentials in this repository.
