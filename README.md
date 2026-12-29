@@ -89,3 +89,6 @@ This is a standalone project. It is not connected to the existing EPGP Network o
 1. Add private messaging between accepted connections, with abuse reporting and blocking.
 2. Add opportunity contact / application workflows without exposing private email addresses.
 3. Add notification preferences, moderation audit history and institution-level verification tools.
+
+
+Phase 4 connection request interface and Firestore rules are included in the latest release.
