@@ -114,4 +114,4 @@ Phase 4 connection request interface and Firestore rules are included in the lat
 - Administrators manage official announcements, which are visible to approved members once published.
 - Firestore rules restrict each collection by approval status and role. No existing member, connection, conversation or opportunity records are migrated or deleted.
 - **Firebase action required:** deploy the latest `firestore.rules` from `main` using Actions → Deploy ABC Firestore rules → Run workflow before using the new hub. The website deployment alone does not publish Firestore rules.
-- Event and announcement creation/moderation UI is intentionally reserved for the next admin enhancement; until then, trusted administrators can manage those records through Firebase Console.
+- Added `admin-community.html` for trusted administrators to approve group proposals and publish events and official announcements. Event registration records remain private to the registering member and trusted administrators.
