@@ -77,8 +77,15 @@ This is a standalone project. It is not connected to the existing EPGP Network o
 - Administrators can review submissions at `/admin-opportunities.html`; access uses the same Firestore `admins/{uid}` allowlist as member verification.
 - Mentorship requests are visible only to their sender, intended mentor and trusted administrators. The intended mentor can accept or decline using the secured Firestore rules (inbox UI is a subsequent enhancement).
 
+## Phase 4 — member connections
+
+- Approved members can send connection requests from the verified directory.
+- Members can review incoming and sent requests and accept or decline incoming requests.
+- Connection request reads are restricted to the two participating approved members and trusted administrators.
+- This milestone does not yet include private chat or push notifications; those require a separate secure messaging design and notification delivery service.
+
 ## Next milestones
 
-1. Add a member inbox for mentorship requests and connection requests.
+1. Add private messaging between accepted connections, with abuse reporting and blocking.
 2. Add opportunity contact / application workflows without exposing private email addresses.
-3. Add reporting, moderation audit history and institution-level verification tools.
+3. Add notification preferences, moderation audit history and institution-level verification tools.
