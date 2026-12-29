@@ -88,7 +88,7 @@ This is a standalone project. It is not connected to the existing EPGP Network o
 - Private one-to-one messaging is available only after an accepted connection. Conversation creation and message access are restricted by Firestore rules to the two approved participants.
 - Messages are limited to 2,000 characters; message history is loaded on demand (refresh to see new messages). Push notifications and abuse-reporting/block controls remain future enhancements.
 
-## Phase 5 — private messaging
+## Phase 6 — admin dashboard and institution management\n\n- Added a trusted-admin dashboard at `/admin-dashboard.html`, protected by the existing `admins/{uid}.enabled` allowlist.\n- Added operational snapshot counts for member applications, approved and pending members, active mentors, published opportunities and connection requests. Counts are loaded on demand from Firestore; this is not a page-view analytics tracker.\n- Added admin CRUD for participating institutions in `institutions` and executive programmes in `programmes`.\n- Institution and programme records are public-read and admin-write under the existing Firestore rules. Removing a directory record does not delete or rewrite member profiles.\n- Added navigation between the dashboard, member verification and opportunity moderation pages.\n\n## Phase 5 — private messaging
 
 - Members can open a private conversation from an accepted connection.
 - A conversation can be created only when the referenced connection request is accepted and both participants are approved members.
