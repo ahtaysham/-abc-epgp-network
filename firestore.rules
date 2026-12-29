@@ -93,6 +93,8 @@ service cloud.firestore {
         && request.resource.data.fromUid == request.auth.uid
         && request.resource.data.toUid is string
         && request.resource.data.toUid != request.auth.uid
+        && exists(/databases/$(database)/documents/mentorProfiles/$(request.resource.data.toUid))
+        && get(/databases/$(database)/documents/mentorProfiles/$(request.resource.data.toUid)).data.active == true
         && request.resource.data.status == 'pending'
         && request.resource.data.keys().hasOnly(['fromUid','toUid','fromName','status','createdAt']);
       allow get, list: if isAdmin()
