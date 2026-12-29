@@ -33,6 +33,20 @@ The public GitHub Pages site includes:
 
 The Firebase web configuration in the frontend identifies the project; it is not an admin credential. Never place service-account private keys or Admin SDK credentials in this repository.
 
+## Administrator verification
+
+The admin portal is available at `/admin.html`. Access is controlled by a Firestore allowlist, not by a client-side role selector.
+
+To provision the first trusted administrator:
+1. Have the intended administrator create an account through the public site.
+2. In Firebase Authentication → Users, locate that account and copy its exact UID.
+3. In Firestore Console, create a collection named `admins` if it does not exist.
+4. Create a document whose document ID is exactly that Firebase Auth UID.
+5. Add a Boolean field `enabled` with value `true`.
+6. Publish the repository's updated `firestore.rules` rules.
+
+Only a trusted project owner should create or disable these allowlist documents directly in Firebase Console. The public application and admin portal cannot write to `admins`. Never share the UID publicly or grant admin access to unverified accounts. To revoke access, delete the admin document or set `enabled` to false in the Firebase Console.
+
 ## Firestore data model
 
 - `institutions/{institutionId}`: institution directory metadata; public read, admin write.
