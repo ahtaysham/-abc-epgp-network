@@ -82,6 +82,9 @@ This is a standalone project. It is not connected to the existing EPGP Network o
 - Approved members can send connection requests from the verified directory.
 - Members can review incoming and sent requests and accept or decline incoming requests.
 - Connection request reads are restricted to the two participating approved members and trusted administrators.
+- Firestore verifies that the recipient is an existing approved member before accepting a connection request.
+- The directory hides the signed-in member's own profile, shows pending/accepted request states, and checks for existing requests before creating another.
+- **Firebase Console action required:** publish the updated `firestore.rules` from this repository in Firestore → Rules. GitHub Pages deploys the website only; it does not publish Firestore security rules.
 - This milestone does not yet include private chat or push notifications; those require a separate secure messaging design and notification delivery service.
 
 ## Next milestones
