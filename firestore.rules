@@ -9,6 +9,12 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == uid;
     }
 
+    function isApprovedMember() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/members/$(request.auth.uid))
+        && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.status == 'approved';
+    }
+
     // Admin identities are provisioned manually by a trusted project owner.
     // The browser cannot create or edit admin allowlist documents.
     function isAdmin() {
@@ -34,9 +40,9 @@ service cloud.firestore {
 
     match /members/{uid} {
       allow get: if owns(uid) || isAdmin()
-        || (signedIn() && resource.data.status == 'approved');
+        || (isApprovedMember() && resource.data.status == 'approved');
       allow list: if isAdmin()
-        || (signedIn() && resource.data.status == 'approved');
+        || (isApprovedMember() && resource.data.status == 'approved');
 
       allow create: if owns(uid)
         && request.resource.data.uid == uid
