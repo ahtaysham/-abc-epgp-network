@@ -8,13 +8,14 @@ ABC is an independent, pan-India professional networking initiative intended to 
 
 The public GitHub Pages site includes:
 - Responsive ABC landing page and community purpose
-- Illustrative directory cards with client-side search and filters
+- Verified member directory connected to approved Firestore profiles (signed-in access only)
+- Live institution and sector filters with privacy-conscious profile display
 - Mentorship, peer learning, jobs and collaboration sections
 - Firebase email/password registration and sign-in
 - Firebase Google sign-in
 - Member application form that writes pending applications to Firestore
 
-**Directory note:** The visible directory cards are illustrative sample profiles, not real people. The public directory is not yet connected to live approved member records. Admin review tools, verified institution data, messaging and member opportunity posting are not yet implemented.
+**Directory access:** The member directory requires sign-in and reads only records whose status is `approved`. It displays professional profile fields only; member email addresses and Firebase account identifiers are not displayed. The directory is not public to signed-out visitors.
 
 ## Technology
 
@@ -70,6 +71,6 @@ This is a standalone project. It is not connected to the existing EPGP Network o
 
 1. Complete end-to-end authentication and application testing.
 2. Establish institution/programme verification and trusted admin access.
-3. Connect the directory to approved member records with privacy-conscious search.
+3. **Completed in this phase:** connect the directory to approved member records with privacy-conscious search and filters.
 4. Add mentorship requests, jobs/referrals and collaboration opportunities.
 5. Add moderation, reporting, audit logs and admin tools.
