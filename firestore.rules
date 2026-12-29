@@ -161,6 +161,19 @@ service cloud.firestore {
       }
     }
 
+    // Immutable administrator audit trail. Only trusted admins can read or append entries.
+    match /adminAuditLogs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.actorUid == request.auth.uid
+        && request.resource.data.action is string
+        && request.resource.data.targetType is string
+        && request.resource.data.targetId is string
+        && request.resource.data.newValue is string
+        && request.resource.data.keys().hasOnly(['action','targetType','targetId','targetLabel','previousValue','newValue','actorUid','actorEmail','createdAt']);
+      allow update, delete: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
