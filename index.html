@@ -75,8 +75,26 @@ footer{background:#0b1427;color:#aeb9c9;padding:25px 0;font-size:11px}.foot{disp
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();
 const menuButton=document.getElementById("menu"),navLinks=document.getElementById("navlinks");
-menuButton.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
-document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");menuButton.setAttribute("aria-expanded","false");menuButton.setAttribute("aria-label","Open navigation");}));
+function setNavigationOpen(open){
+  navLinks.classList.toggle("open",open);
+  navLinks.style.display=open?"flex":"";
+  navLinks.style.flexDirection=open?"column":"";
+  navLinks.style.position=open?"absolute":"";
+  navLinks.style.top=open?"75px":"";
+  navLinks.style.left=open?"0":"";
+  navLinks.style.right=open?"0":"";
+  navLinks.style.zIndex=open?"30":"";
+  navLinks.style.background=open?"var(--navy)":"";
+  navLinks.style.padding=open?"20px 24px":"";
+  navLinks.style.alignItems=open?"flex-start":"";
+  menuButton.setAttribute("aria-expanded",String(open));
+  menuButton.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+}
+menuButton.type="button";
+menuButton.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();setNavigationOpen(menuButton.getAttribute("aria-expanded")!=="true");});
+document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>setNavigationOpen(false)));
+document.addEventListener("click",event=>{if(menuButton.getAttribute("aria-expanded")==="true"&&!navLinks.contains(event.target)&&!menuButton.contains(event.target))setNavigationOpen(false);});
+window.addEventListener("resize",()=>{if(window.innerWidth>1000)setNavigationOpen(false);});
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
