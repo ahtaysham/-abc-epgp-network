@@ -73,7 +73,8 @@ footer{background:#0b1427;color:#aeb9c9;padding:25px 0;font-size:11px}.foot{disp
 <section class="join" id="join"><div class="wrap join-grid"><div><div class="eyebrow">Help shape the network</div><h2>Stronger together, beyond institutions.</h2><p>ABC is at its pilot stage. We are building the platform and defining a transparent process for member onboarding, institutional participation and profile verification.</p></div><div class="join-box"><strong>Be part of the founding community.</strong><p>Interested in joining, mentoring, partnering with ABC or helping build the platform? Register your interest with the founding team.</p><a class="btn" href="mailto:abc.network.community@gmail.com?subject=ABC%20Network%20-%20Founding%20Community%20Interest">Contact the ABC team&nbsp; →</a><p style="font-size:10px;color:#9eacc0">Pilot contact address—replace with the official ABC email before public launch.</p></div></div></section>
 </main><footer><div class="wrap foot"><span><b>BharatExec</b> · Independent Pan-India Executive Community · © 2026</span><span><a href="admin.html" style="color:#d7ad62">Admin access</a></span></div></footer>
 <script>
-document.getElementById("year").textContent=new Date().getFullYear();
+const yearElement=document.getElementById("year");
+if(yearElement) yearElement.textContent=new Date().getFullYear();
 const menuButton=document.getElementById("menu"),navLinks=document.getElementById("navlinks");
 menuButton.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
 document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");menuButton.setAttribute("aria-expanded","false");menuButton.setAttribute("aria-label","Open navigation");}));
