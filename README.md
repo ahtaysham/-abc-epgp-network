@@ -125,3 +125,14 @@ Phase 4 connection request interface and Firestore rules are included in the lat
 - Uses existing Firestore collections and the existing `admins/{uid}.enabled` allowlist. It does not create or migrate records, alter member access, or change Firestore rules.
 - Excludes private message contents, member email addresses, UIDs and confidential safety reports from the dashboard and export.
 - The report is a manually refreshed snapshot; it is not a page-view tracker or a historical analytics warehouse.
+
+
+## Phase 21 — opportunity interest tracking
+
+- Enhanced the existing `opportunity-exchange.html` rather than creating a duplicate opportunity board.
+- Approved members can express interest in a published listing with an optional note (maximum 700 characters).
+- Each member can create only one interest record per opportunity, using a deterministic document ID enforced by Firestore rules.
+- Applicants can view their submitted interest status; listing owners can view received interest and mark it reviewed, shortlisted or declined.
+- Records in `opportunityApplications` are readable only by the applicant, the relevant opportunity owner and trusted administrators. Only the opportunity owner or an administrator can update the review status.
+- **Firebase action required:** deploy the updated `firestore.rules` before enabling this workflow. Do not deploy rules until reviewed; website deployment alone does not publish Firestore rules.
+- End-to-end validation requires two approved test accounts and deployed rules. No production records are migrated or modified by this feature.
