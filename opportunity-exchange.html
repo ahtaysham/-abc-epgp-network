@@ -10,7 +10,7 @@
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{getFirestore,doc,getDoc,collection,getDocs,addDoc,updateDoc,query,where,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{getFirestore,doc,getDoc,collection,getDocs,addDoc,setDoc,updateDoc,query,where,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const config={apiKey:"AIzaSyDvKaTDQjZFvxBthPqwt_r_h0XyUj709Xw",authDomain:"abc-national-network-661e0.firebaseapp.com",projectId:"abc-national-network-661e0",storageBucket:"abc-national-network-661e0.firebasestorage.app",messagingSenderId:"774207708825",appId:"1:774207708825:web:1cf8da8125b0af9eb86208"},app=initializeApp(config),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);let user=null,member=null,items=[];
 const safe=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const say=(id,msg,bad=false)=>{$(id).textContent=msg;$(id).style.color=bad?"#b42318":"#176b59"};
@@ -29,7 +29,7 @@ async function loadActivity(){
 async function expressInterest(id){
  const item=items.find(x=>x.id===id);if(!item)return;if(item.ownerUid===user.uid){alert("This is your own listing.");return;}
  const message=prompt("Optional note to the opportunity owner (max 700 characters):");if(message===null)return;if(message.length>700){alert("Please shorten your note to 700 characters.");return;}
- try{await addDoc(collection(db,"opportunityApplications"),{opportunityId:id,opportunityTitle:item.title,organisation:item.organisation,opportunityOwnerUid:item.ownerUid,applicantUid:user.uid,applicantName:member.fullName||user.email,message:message.trim(),status:"submitted",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});alert("Interest submitted.");await loadActivity();}
+ try{await setDoc(doc(db,"opportunityApplications",id+"_"+user.uid),{opportunityId:id,opportunityTitle:item.title,organisation:item.organisation,opportunityOwnerUid:item.ownerUid,applicantUid:user.uid,applicantName:member.fullName||user.email,message:message.trim(),status:"submitted",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});alert("Interest submitted.");await loadActivity();}
  catch(e){alert("Submission unavailable. You may already have submitted interest, or security rules may need deployment. "+e.message);}
 }
 async function updateInterest(id,status){try{await updateDoc(doc(db,"opportunityApplications",id),{status,updatedAt:serverTimestamp()});await loadActivity();}catch(e){alert("Could not update status: "+e.message);}}
