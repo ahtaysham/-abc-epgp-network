@@ -87,6 +87,31 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Opportunity interest records are private to the applicant, listing owner and administrators.
+    match /opportunityApplications/{applicationId} {
+      allow create: if isApprovedMember()
+        && request.resource.data.opportunityId is string
+        && applicationId == request.resource.data.opportunityId + '_' + request.auth.uid
+        && request.resource.data.applicantUid == request.auth.uid
+        && request.resource.data.opportunityOwnerUid is string
+        && request.resource.data.opportunityOwnerUid != request.auth.uid
+        && exists(/databases/$(database)/documents/opportunities/$(request.resource.data.opportunityId))
+        && get(/databases/$(database)/documents/opportunities/$(request.resource.data.opportunityId)).data.status == 'published'
+        && get(/databases/$(database)/documents/opportunities/$(request.resource.data.opportunityId)).data.ownerUid == request.resource.data.opportunityOwnerUid
+        && request.resource.data.status == 'submitted'
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 700
+        && request.resource.data.keys().hasOnly(['opportunityId','opportunityTitle','organisation','opportunityOwnerUid','applicantUid','applicantName','message','status','createdAt','updatedAt']);
+      allow get, list: if isAdmin()
+        || (isApprovedMember() && (resource.data.applicantUid == request.auth.uid || resource.data.opportunityOwnerUid == request.auth.uid));
+      allow update: if isAdmin()
+        || (isApprovedMember()
+          && resource.data.opportunityOwnerUid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
+          && request.resource.data.status in ['reviewed','shortlisted','declined','contacted']);
+      allow delete: if isAdmin();
+    }
+
     // Requests are visible only to the requesting member, the mentor, and admins.
     match /mentorshipRequests/{requestId} {
       allow create: if isApprovedMember()
