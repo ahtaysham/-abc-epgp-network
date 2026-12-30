@@ -1,0 +1,11 @@
+rules_version = '2';
+service firebase.storage {
+ match /b/{bucket}/o {
+  function approvedMember(){return request.auth!=null && firestore.get(/databases/(default)/documents/members/$(request.auth.uid)).data.status=='approved';}
+  match /member-avatars/{uid}/avatar {
+   allow read: if approvedMember();
+   allow create,update: if request.auth!=null && request.auth.uid==uid && approvedMember() && request.resource.size<=2*1024*1024 && request.resource.contentType.matches('image/(jpeg|png|webp)');
+   allow delete: if request.auth!=null && request.auth.uid==uid && approvedMember();
+  }
+ }
+}
