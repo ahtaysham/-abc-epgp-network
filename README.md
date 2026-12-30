@@ -115,3 +115,13 @@ Phase 4 connection request interface and Firestore rules are included in the lat
 - Firestore rules restrict each collection by approval status and role. No existing member, connection, conversation or opportunity records are migrated or deleted.
 - **Firebase action required:** deploy the latest `firestore.rules` from `main` using Actions → Deploy ABC Firestore rules → Run workflow before using the new hub. The website deployment alone does not publish Firestore rules.
 - Added `admin-community.html` for trusted administrators to approve group proposals and publish events and official announcements. Event registration records remain private to the registering member and trusted administrators.
+
+
+## Phase 12 — network engagement and impact
+
+- Added a trusted-admin-only engagement dashboard at `/admin-engagement.html`, linked from the admin dashboard.
+- Summarises approved members, active mentor profiles, published opportunities, accepted connections, mentorship requests, approved groups, published events and event registrations.
+- Shows aggregate activity created in the last 30 days when Firestore timestamps are available, plus status distributions and an aggregate CSV export.
+- Uses existing Firestore collections and the existing `admins/{uid}.enabled` allowlist. It does not create or migrate records, alter member access, or change Firestore rules.
+- Excludes private message contents, member email addresses, UIDs and confidential safety reports from the dashboard and export.
+- The report is a manually refreshed snapshot; it is not a page-view tracker or a historical analytics warehouse.
