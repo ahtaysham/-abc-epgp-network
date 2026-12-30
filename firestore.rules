@@ -90,11 +90,11 @@ service cloud.firestore {
     // Opportunity interest records are private to the applicant, listing owner and administrators.
     match /opportunityApplications/{applicationId} {
       allow create: if isApprovedMember()
+        && request.resource.data.opportunityId is string
         && applicationId == request.resource.data.opportunityId + '_' + request.auth.uid
         && request.resource.data.applicantUid == request.auth.uid
         && request.resource.data.opportunityOwnerUid is string
         && request.resource.data.opportunityOwnerUid != request.auth.uid
-        && request.resource.data.opportunityId is string
         && exists(/databases/$(database)/documents/opportunities/$(request.resource.data.opportunityId))
         && get(/databases/$(database)/documents/opportunities/$(request.resource.data.opportunityId)).data.status == 'published'
         && get(/databases/$(database)/documents/opportunities/$(request.resource.data.opportunityId)).data.ownerUid == request.resource.data.opportunityOwnerUid
