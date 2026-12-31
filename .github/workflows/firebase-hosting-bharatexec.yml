@@ -2,6 +2,14 @@ name: Deploy BharatExec Firebase Hosting
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'firebase.json'
+      - '.firebaserc'
+      - '.github/workflows/firebase-hosting-bharatexec.yml'
 
 permissions:
   contents: read
