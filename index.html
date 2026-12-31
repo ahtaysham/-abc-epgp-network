@@ -28,7 +28,122 @@ footer{background:#0b1427;color:#aeb9c9;padding:25px 0;font-size:11px}.foot{disp
   .filters input{grid-column:auto!important}
   .hero-grid,.join-grid{grid-template-columns:1fr!important}
 }
-\n/* Official BharatExec brand assets */\n.brand{gap:12px}.brand-logo{width:48px;height:48px;object-fit:contain;flex:0 0 48px;border-radius:7px}.hero{padding:0 0 34px;background:#0b172b}.hero-banner-wrap{width:100%;max-width:1536px;margin:0 auto;line-height:0}.hero-banner{display:block;width:100%;height:auto;max-height:650px;object-fit:cover}.hero-cta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:22px}.hero-cta-row .hero-note{margin:0 0 0 8px}\n@media(max-width:700px){.brand-logo{width:42px;height:42px;flex-basis:42px}.brand{gap:8px}.brand small{font-size:8px}.hero{padding-bottom:26px}.hero-banner{width:100%;height:auto;object-fit:contain}.hero-cta-row{padding-top:16px}.hero-cta-row .hero-note{flex-basis:100%;margin:2px 0 0}}\n</style>
+\n/* Official BharatExec brand assets */\n.brand{gap:12px}.brand-logo{width:48px;height:48px;object-fit:contain;flex:0 0 48px;border-radius:7px}.hero{padding:0 0 34px;background:#0b172b}.hero-banner-wrap{width:100%;max-width:1536px;margin:0 auto;line-height:0}.hero-banner{display:block;width:100%;height:auto;max-height:650px;object-fit:cover}.hero-cta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:22px}.hero-cta-row .hero-note{margin:0 0 0 8px}\n@media(max-width:700px){.brand-logo{width:42px;height:42px;flex-basis:42px}.brand{gap:8px}.brand small{font-size:8px}.hero{padding-bottom:26px}.hero-banner{width:100%;height:auto;object-fit:contain}.hero-cta-row{padding-top:16px}.hero-cta-row .hero-note{flex-basis:100%;margin:2px 0 0}}\n
+/* BharatExec homepage refinement — premium, editorial and responsive */
+:root{--navy:#101c35;--navy2:#1a2d4d;--gold:#d8b46d;--ink:#17243a;--muted:#68758a;--paper:#f7f8fb;--line:#e6eaf0}
+body{background:#fff;color:var(--ink);font-size:15px;line-height:1.55}
+.wrap{max-width:1160px;padding-left:28px;padding-right:28px}
+header{height:74px;background:rgba(12,24,46,.98);box-shadow:0 5px 20px #07132618}
+.brand{gap:10px;letter-spacing:.09em;font-size:13px}
+.brand-logo{width:43px;height:43px;flex-basis:43px;border-radius:8px;background:#fff}
+.navlinks{gap:25px;font-size:13px;font-weight:550}
+.navlinks a{transition:color .2s ease}
+.navcta,.btn{border-radius:6px;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.navcta:hover,.btn:hover{transform:translateY(-1px);box-shadow:0 7px 18px #07132620}
+.hero{padding:0 0 30px;background:#0c1930}
+.hero-banner-wrap{max-width:1440px;padding:0 0 0}
+.hero-banner{max-height:560px;width:100%;object-fit:cover;object-position:center}
+.hero-cta-row{max-width:1160px;gap:12px;padding-top:23px}
+.hero-cta-row .btn{min-width:158px;text-align:center}
+.hero-cta-row .btn.secondary{border-color:#ffffff55}
+.hero-note{margin-left:auto!important;max-width:420px;text-align:right;font-size:11px!important;line-height:1.5}
+.stats{background:#fff;border-bottom:1px solid var(--line)}
+.statrow{padding:25px 0}
+.stat strong{font:600 23px/1.2 Georgia,serif;letter-spacing:-.02em}
+.stat span{font-size:11px;letter-spacing:.02em}
+.pathway{padding:66px 0 68px;background:#f5f7fa}
+section{padding:76px 0}
+.section-head{max-width:720px;margin-bottom:32px}
+.kicker,.eyebrow{letter-spacing:.19em}
+.section-head h2{font-size:clamp(29px,3.4vw,40px);line-height:1.18;letter-spacing:-.025em}
+.section-head p{font-size:14px;line-height:1.8;max-width:680px}
+.pathway-grid,.feature-grid,.purpose-grid{gap:18px}
+.pathway-card,.feature,.purpose-card,.op-card,.phase3-panel{border-radius:10px;box-shadow:0 4px 18px #15264208}
+.pathway-card{padding:23px 22px 24px;border:1px solid #e8ebf0}
+.pathway-card:before{width:3px}
+.pathway-card b{font-size:14px;margin:14px 0 7px}
+.pathway-card p,.feature p,.purpose-card p,.op-card p{font-size:13px;line-height:1.75}
+.feature{padding:25px;min-height:175px}
+.feature h3{font-size:15px;margin:16px 0 7px}
+.purpose-card{padding:25px;border-top-width:2px}
+.purpose-card h3{font-size:21px;line-height:1.3}
+.directory{background:#f5f7fa}
+.directory-top{margin-bottom:25px}
+.filters input,.filters select{border-color:#dfe4ec;border-radius:6px;padding:13px 14px}
+.member{border-radius:9px;box-shadow:0 3px 14px #15264208}
+.member h3{font-size:14px}
+.pill{font-weight:650;letter-spacing:.01em}
+.opportunities{background:#fff}
+.op-card{padding:26px;border-radius:9px}
+.op-card h3{font-size:21px;line-height:1.3}
+.phase3{background:#f5f7fa}
+.phase3-panel{padding:25px;background:#fff}
+.phase3-panel h3{font-size:21px}
+.phase3-item{border-radius:8px}
+#member-access{background:#fff}
+#member-access .section-head{margin-bottom:28px}
+#member-access .op-grid{align-items:start;gap:20px}
+#member-access .op-card{padding:26px;background:#fbfcfe}
+#member-access .op-card h3{font:23px Georgia,serif;color:var(--navy);margin-bottom:8px}
+#member-access label{display:block;font-size:12px;font-weight:650;color:#344158;margin-top:13px}
+#member-access input,#member-access select{font-size:13px!important;border:1px solid #dce2eb!important;border-radius:6px!important;background:#fff}
+#member-access input:focus,#member-access select:focus{border-color:#b58a45!important;outline:2px solid #d8b46d30}
+#member-access .btn{font-size:12px;padding:11px 15px}
+#member-access .demo-note{margin-top:18px}
+#getting-started{background:#f5f7fa}
+#getting-started .feature{min-height:160px}
+.join{background:linear-gradient(120deg,#0d1a31,#182d4e);padding:72px 0}
+.join h2{font-size:clamp(32px,4vw,42px);line-height:1.2}
+.join-box{border-radius:10px;background:#ffffff0b}
+footer{padding:23px 0;background:#0a1427}
+.skip-link:focus{top:10px}
+@media(max-width:900px){
+ .wrap{padding-left:22px;padding-right:22px}
+ .hero-banner{max-height:none;object-fit:contain}
+ .hero-note{margin-left:0!important;text-align:left;flex-basis:100%;max-width:none}
+ .op-grid,.phase3-grid{grid-template-columns:1fr}
+ #member-access .op-grid{grid-template-columns:1fr}
+ .pathway-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .purpose-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+ .wrap{padding-left:18px;padding-right:18px}
+ header{height:68px}
+ .brand{font-size:11px;gap:8px}
+ .brand-logo{width:39px;height:39px;flex-basis:39px}
+ .brand small{font-size:8px;letter-spacing:.1em}
+ .navcta{padding:9px 11px;font-size:11px}
+ .menu{padding:7px 9px}
+ .navlinks{top:68px!important;left:0;right:0;padding:16px 20px!important;gap:0;box-shadow:0 12px 20px #06132935}
+ .navlinks a{width:100%;padding:12px 2px;border-bottom:1px solid #ffffff18}
+ .navlinks a:last-child{border:0}
+ .hero{padding-bottom:23px}
+ .hero-banner{width:100%;max-height:none;object-fit:contain}
+ .hero-cta-row{padding-top:16px;gap:9px}
+ .hero-cta-row .btn{min-width:0;flex:1;padding:11px 10px;font-size:12px}
+ .hero-note{font-size:10px!important}
+ .statrow{grid-template-columns:1fr;padding:7px 0}
+ .stat{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:12px 2px;border-right:0;border-bottom:1px solid var(--line)}
+ .stat:last-child{border-bottom:0}
+ .stat strong{font-size:18px}
+ .stat span{font-size:10px;text-align:right;max-width:48%}
+ section{padding:53px 0}
+ .pathway{padding:52px 0}
+ .pathway-grid,.feature-grid,.purpose-grid,.members,.op-grid,.phase3-grid{grid-template-columns:1fr!important}
+ .pathway-card,.feature,.purpose-card,.op-card,.phase3-panel{padding:21px}
+ .section-head{margin-bottom:24px}
+ .section-head h2{font-size:30px}
+ .section-head p{font-size:13px}
+ .directory-top{display:block}
+ .filters{grid-template-columns:1fr}
+ .filters input{grid-column:auto}
+ .join{padding:55px 0}
+ .join h2{font-size:33px}
+ .foot{font-size:10px}
+}
+
+</style>
 <meta name="description" content="BharatExec — the Pan-India Executive Network connecting B-School executives and alumni across India.">
 </head>
 <body>
