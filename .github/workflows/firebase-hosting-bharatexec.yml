@@ -7,6 +7,9 @@ on:
       - main
     paths:
       - 'index.html'
+      - 'join.html'
+      - 'membership.html'
+      - 'explore.html'
       - 'firebase.json'
       - '.firebaserc'
       - '.github/workflows/firebase-hosting-bharatexec.yml'
