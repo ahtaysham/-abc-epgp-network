@@ -1,8 +1,8 @@
 import{initializeApp,getApps}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getFirestore,collection,addDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-const config={apiKey:"AIzaSyDvKaTDQjZFvxBthPqwt_r_h0XyUj709Xw",authDomain:"abc-national-network-661e0.firebaseapp.com",projectId:"abc-national-network-661e0",storageBucket:"abc-national-network-661e0.firebasestorage.app",messagingSenderId:"774207708825",appId:"1:1cf8da8125b0af9eb86208",measurementId:"G-45ETZPYG27"};
+const config={apiKey:"AIzaSyDvKaTDQjZFvxBthPqwt_r_h0XyUj709Xw",authDomain:"abc-national-network-661e0.firebaseapp.com",projectId:"abc-national-network-661e0",storageBucket:"abc-national-network-661e0.firebasestorage.app",messagingSenderId:"774207708825",appId:"1:774207708825:web:1cf8da8125b0af9eb86208",measurementId:"G-45ETZPYG27"};
 // Correct the Firebase web app ID used by the public site.
-config.appId="1:1cf8da8125b0af9eb86208";
+config.appId="1:774207708825:web:1cf8da8125b0af9eb86208";
 const app=getApps().length?getApps()[0]:initializeApp(config),db=getFirestore(app),KEY="bharatexec_analytics_consent",SESSION="bharatexec_analytics_session";
 const page=location.pathname.replace(/\\/g,"/").slice(0,180)||"/";
 const session=()=>{let id=sessionStorage.getItem(SESSION);if(!id){id=crypto.randomUUID();sessionStorage.setItem(SESSION,id)}return id};
