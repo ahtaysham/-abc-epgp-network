@@ -28,4 +28,5 @@ $("profile-form").onsubmit=async e=>{e.preventDefault();try{const x={uid:user.ui
 $("pause").onclick=async()=>{try{await updateDoc(doc(db,"mentorProfiles",user.uid),{active:false,updatedAt:serverTimestamp()});say("profilemsg","Your mentor profile is paused and hidden from discovery.");await load()}catch(e){say("profilemsg",e.message,true)}};
 $("login").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){say("authmsg",e.message,true)}};$("logout").onclick=()=>signOut(auth);$("search").oninput=renderMentors;$("school-filter").onchange=renderMentors;
 onAuthStateChanged(auth,async u=>{user=u;member=null;$("app").classList.add("hidden");if(!u){say("authmsg","Not signed in.");return}try{const s=await getDoc(doc(db,"members",u.uid));if(!s.exists()||s.data().status!=="approved")throw new Error("Only approved BharatExec members can access mentorship.");member=s.data();$("app").classList.remove("hidden");say("authmsg","Signed in as "+(member.fullName||u.email));await load()}catch(e){say("authmsg",e.message,true)}});
-</script></body></html>
+</script><script type="module" src="/analytics.js"></script>
+</body></html>
