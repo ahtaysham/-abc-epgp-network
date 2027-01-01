@@ -7,6 +7,8 @@ on:
       - main
     paths:
       - '*.html'
+      - '*.js'
+      - 'firestore.rules'
       - 'assets/**'
       - 'join.html'
       - 'membership.html'
@@ -38,4 +40,4 @@ jobs:
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-service-account.json" >> "$GITHUB_ENV"
       - name: Deploy BharatExec Hosting site only
-        run: firebase deploy --only hosting --project abc-national-network-661e0 --non-interactive
+        run: firebase deploy --only hosting,firestore:rules --project abc-national-network-661e0 --non-interactive
