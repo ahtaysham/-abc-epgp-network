@@ -51,4 +51,5 @@ $("form").addEventListener("submit",async e=>{e.preventDefault();$("submit").dis
 $("login").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){say("authmsg",e.message,true)}};$("logout").onclick=()=>signOut(auth);["search","type-filter","location-filter"].forEach(id=>$(id).addEventListener(id==="search"||id==="location-filter"?"input":"change",render));
 $("list").addEventListener("click",e=>{const b=e.target.closest(".interest-btn");if(b)expressInterest(b.dataset.id)});$("refresh-activity").onclick=loadActivity;$("owner-inbox").addEventListener("click",e=>{const b=e.target.closest(".status-btn");if(b)updateInterest(b.dataset.id,b.dataset.status)});
 onAuthStateChanged(auth,async u=>{user=u;member=null;$("app").classList.add("hidden");if(!u){say("authmsg","Not signed in.");return}try{const s=await getDoc(doc(db,"members",u.uid));if(!s.exists()||s.data().status!=="approved")throw new Error("Only approved BharatExec members can access the Opportunity Exchange.");member=s.data();$("app").classList.remove("hidden");say("authmsg","Signed in as "+(member.fullName||u.email));await load();await loadActivity()}catch(e){say("authmsg",e.message,true)}});
-</script></body></html>
+</script><script type="module" src="/analytics.js"></script>
+</body></html>
