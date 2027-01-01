@@ -210,6 +210,74 @@ footer{padding:23px 0}
 .referral-cta:hover{background:#e7c783}
 @media(max-width:700px){.referral-network{padding:30px 0}.referral-inner{grid-template-columns:42px minmax(0,1fr);gap:14px}.referral-mark{width:40px;height:40px;font-size:21px}.referral-copy h2{font-size:25px}.referral-copy p{font-size:13px}.referral-cta{grid-column:2;justify-self:start;padding:11px 14px}}
 
+
+/* Founder profile layout correction: prevent photo/text collision at every viewport */
+.founder-feature{
+  grid-template-columns:120px minmax(0,1fr);
+  align-items:center;
+  gap:24px;
+  padding:30px;
+}
+.founder-feature > .founder-photo{
+  width:120px;
+  height:120px;
+  max-width:100%;
+  margin:0;
+  object-fit:cover;
+  object-position:center 34%;
+  flex:none;
+}
+.founder-content{min-width:0;width:100%}
+.founder-content .kicker{display:block;margin:0 0 8px;line-height:1.4}
+.founder-content h3{
+  margin:0 0 10px;
+  font-size:clamp(23px,2.3vw,30px);
+  line-height:1.22;
+  overflow-wrap:anywhere;
+}
+.founder-content h3 span{display:inline;color:#d7ad62;font-size:.58em;line-height:1.35}
+.founder-content .founder-credentials{margin:0 0 12px;line-height:1.6}
+.founder-content p:not(.founder-credentials){margin:0;line-height:1.75;max-width:900px}
+.founder-link{margin-top:14px}
+@media(max-width:700px){
+  .founder-feature{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:14px;
+    padding:22px 20px;
+    align-items:start;
+  }
+  .founder-feature > .founder-photo{
+    width:92px;
+    height:92px;
+    margin:0 auto 2px 0;
+    border-radius:13px;
+  }
+  .founder-content{width:100%;min-width:0}
+  .founder-content .kicker{margin-bottom:7px}
+  .founder-content h3{
+    margin:0 0 9px;
+    font-size:25px;
+    line-height:1.2;
+    overflow-wrap:normal;
+  }
+  .founder-content h3 span{
+    display:block;
+    margin-top:4px;
+    font-size:15px;
+    line-height:1.4;
+  }
+  .founder-content .founder-credentials{
+    font-size:12px!important;
+    line-height:1.6;
+    margin-bottom:12px;
+  }
+  .founder-content p:not(.founder-credentials){
+    font-size:13px;
+    line-height:1.75;
+    overflow-wrap:break-word;
+  }
+}
 </style>
 <meta name="description" content="BharatExec — the Pan-India Executive Network connecting B-School executives and alumni across India.">
 </head>
@@ -226,7 +294,7 @@ footer{padding:23px 0}
   <div class="founder-content">
     <div class="kicker">Meet the founder</div>
     <h3>Ahtaysham Khan <span>· Founder, BharatExec</span></h3>
-    <p class="founder-credentials">Executive MBA Candidate, IIM Kozhikode · Clean Energy &amp; Electric Mobility Leader</p>
+    <p class="founder-credentials">Ex-MBA, IIM Kozhikode · Clean Energy &amp; Electric Mobility Leader</p>
     <p>Ahtaysham brings 17+ years of experience driving leadership, strategy, and cost-accountable execution across government and private sectors in clean energy, sustainability, electric mobility, and industrial electrical systems. A founding member of the EV division at Energy Efficiency Services Limited (EESL), he helped build and scale the pan-India rollout of 1,800+ electric vehicles and 2,000+ charging stations—accelerating India’s shift toward a low-carbon, carbon-neutral future by bringing new technologies into the market with real-world operational impact. Having shared strategic perspectives on clean energy and sustainable transition at forums including BRICS, FICCI, ICAT, and ISA, he founded <strong>BharatExec</strong> with a simple belief: technology should make life easier for working leaders by turning fragmented networks into one trusted, independent platform across India’s leading business schools.</p>
     <a class="founder-link" href="https://linkedin.com/in/ahtaysham-khan" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
   </div>
