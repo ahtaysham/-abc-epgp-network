@@ -16,6 +16,10 @@
     ],
     "rewrites": [
       {
+        "source": "/feedback",
+        "destination": "/feedback.html"
+      },
+      {
         "source": "/privacy-policy",
         "destination": "/privacy-policy.html"
       },
