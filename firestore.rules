@@ -289,6 +289,22 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // Consent-based, pseudonymous website analytics. Visitors can create events only;
+    // only trusted administrators can read them. No visitor identity or IP is stored.
+    match /siteAnalytics/{eventId} {
+      allow create: if request.resource.data.keys().hasOnly(['eventType','page','sessionId','device','referrer','createdAt','label','target'])
+        && request.resource.data.eventType in ['page_view','link_click','form_submit']
+        && request.resource.data.page is string && request.resource.data.page.size() > 0 && request.resource.data.page.size() <= 180
+        && request.resource.data.sessionId is string && request.resource.data.sessionId.size() >= 20 && request.resource.data.sessionId.size() <= 64
+        && request.resource.data.device in ['mobile','tablet','desktop']
+        && request.resource.data.referrer is string && request.resource.data.referrer.size() <= 180
+        && request.resource.data.label is string && request.resource.data.label.size() <= 100
+        && request.resource.data.target is string && request.resource.data.target.size() <= 180
+        && request.resource.data.createdAt == request.time;
+      allow get, list: if isAdmin();
+      allow update, delete: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
