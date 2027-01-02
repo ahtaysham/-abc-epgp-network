@@ -318,9 +318,31 @@ service cloud.firestore {
         && request.resource.data.description is string
         && request.resource.data.description.size() <= 500
         && request.resource.data.category is string
-        && request.resource.data.keys().hasOnly(['title','url','description','category','submitterUid','submitterName','status','createdAt']);
+        && request.resource.data.channelId is string
+        && request.resource.data.channelName is string
+        && request.resource.data.keys().hasOnly(['title','url','description','category','channelId','channelName','submitterUid','submitterName','status','createdAt']);
       allow get, list: if isAdmin();
       allow update, delete: if isAdmin();
+    }
+    // Member-owned creator channels require administrator approval.
+    match /memberVlogChannels/{channelId} {
+      allow get, list: if isAdmin() || resource.data.status == 'approved'
+        || (isApprovedMember() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isApprovedMember()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.channelName is string
+        && request.resource.data.channelName.size() >= 3
+        && request.resource.data.channelName.size() <= 70
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() >= 20
+        && request.resource.data.bio.size() <= 500
+        && request.resource.data.category is string
+        && request.resource.data.keys().hasOnly(['ownerUid','ownerName','channelName','bio','category','status','createdAt']);
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt','reviewedBy'])
+        && request.resource.data.status in ['approved','rejected'];
+      allow delete: if isAdmin();
     }
     match /vlogVideos/{videoId} {
       allow get, list: if resource.data.status == 'published' || isAdmin();
